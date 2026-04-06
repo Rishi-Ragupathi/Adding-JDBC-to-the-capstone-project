@@ -1,5 +1,7 @@
+
 CREATE DATABASE IF NOT EXISTS bank_db;
 USE bank_db;
+
 
 CREATE TABLE address (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
@@ -18,44 +20,12 @@ CREATE TABLE customer (
     FOREIGN KEY (address_id) REFERENCES address(id)
 );
 
-CREATE TABLE users (
-    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    username VARCHAR(100) UNIQUE,
-    password VARCHAR(255),
-    role VARCHAR(50)
-);
 
-CREATE TABLE bank_account (
-    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    account_number VARCHAR(50) UNIQUE,
-    balance DECIMAL(15,2),
-    customer_id BIGINT,
-    FOREIGN KEY (customer_id) REFERENCES customer(id)
-);
+INSERT INTO address (street, city, state, zip_code) VALUES
+    ('Tambaram West', 'Chennai', 'Tamil Nadu', '600045'),
+    ('Velachery Main Road', 'Chennai', 'Tamil Nadu', '600042');
 
-CREATE TABLE saving_accounts (
-    id BIGINT PRIMARY KEY,
-    interest_rate DECIMAL(5,2),
-    FOREIGN KEY (id) REFERENCES bank_account(id)
-);
+INSERT INTO customer (name, email, phone, address_id) VALUES
+    ('Rishi Kumar', 'rishikumar@gmail.com', '9443444401', 1),
+    ('Arun Prakash', 'arun@gmail.com', '9443444402', 2);
 
-CREATE TABLE current_accounts (
-    id BIGINT PRIMARY KEY,
-    overdraft_limit DECIMAL(15,2),
-    FOREIGN KEY (id) REFERENCES bank_account(id)
-);
-
-CREATE TABLE premium_account (
-    id BIGINT PRIMARY KEY,
-    benefits VARCHAR(255),
-    FOREIGN KEY (id) REFERENCES bank_account(id)
-);
-
-CREATE TABLE transactions (
-    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-    amount DECIMAL(15,2),
-    type VARCHAR(50),
-    account_id BIGINT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (account_id) REFERENCES bank_account(id)
-);

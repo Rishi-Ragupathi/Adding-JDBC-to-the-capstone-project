@@ -192,29 +192,27 @@ WHERE id = 1;
 SELECT c.id, c.name, c.email, b.account_number, b.balance FROM customer c
 JOIN bank_account b ON c.id = b.customer_id
 JOIN address a ON c.address_id = a.id
-WHERE (c.name LIKE CONCAT('%', :name, '%') OR :name IS NULL)
-AND (a.city = :city OR :city IS NULL)
-AND (b.balance >= :min_balance OR :min_balance IS NULL)
-ORDER BY
-CASE WHEN :sort_by = 'balance' THEN b.balance END ASC,
-CASE WHEN :sort_by = 'name' THEN c.name END ASC
-LIMIT :limit OFFSET :offset;
+WHERE (c.name LIKE CONCAT('%', 'Ravi', '%') OR 'Ravi' IS NULL)
+AND (a.city = 'Chennai' OR 'Chennai' IS NULL)
+AND (b.balance >= 1000 OR 1000 IS NULL)
+LIMIT 10 OFFSET 0;
 
 /* --------------- 3. Search with Joined Data ------------------- */
 
 SELECT b.account_number,b.balance,c.name AS customer_name,c.email,a.city,a.state FROM bank_account b
 JOIN customer c ON b.customer_id = c.id
 JOIN address a ON c.address_id = a.id
-WHERE b.account_number = :accountNumber;
+WHERE b.account_number = '12345678900';
 
 /* ---------------- 4. Transaction History with Joins ----------- */
 
-SELECT t.id,t.amount,t.type,t.created_at,b.account_number,c.name AS customer_name FROM transactions t
+SELECT t.id, t.amount, t.type, t.created_at,
+       b.account_number, c.name AS customer_name
+FROM transactions t
 JOIN bank_account b ON t.account_id = b.id
-JOIN customer c ON b.customer_id = c.id
-WHERE b.account_number = :accountNumber
+         JOIN customer c ON b.customer_id = c.id
+WHERE b.account_number = '12345678900'
 ORDER BY t.created_at DESC;
-
 /* ---------------- 5. Statistic Query ------------------- */
 
 SELECT c.id,c.name,COUNT(b.id) AS total_accounts FROM customer c
