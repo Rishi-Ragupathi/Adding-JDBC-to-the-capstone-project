@@ -22,7 +22,6 @@ public class BankAccountRepository {
     accountByNumber.put(account.getAccountNumber(), account);
     return account;
   }
-
   /**
    * Finds an account by ID.
    */
