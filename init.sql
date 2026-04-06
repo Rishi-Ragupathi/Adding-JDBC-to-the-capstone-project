@@ -51,7 +51,7 @@ CREATE TABLE premium_account (
     FOREIGN KEY (id) REFERENCES bank_account(id)
 );
 
-CREATE TABLE transaction (
+CREATE TABLE transactions (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     amount DECIMAL(15,2),
     type VARCHAR(50),
